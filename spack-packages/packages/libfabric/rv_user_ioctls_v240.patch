@@ -1,0 +1,44 @@
+diff --git a/prov/psm3/configure.m4 b/prov/psm3/configure.m4
+index 7c3ba88..5c0bec1 100644
+--- a/prov/psm3/configure.m4
++++ b/prov/psm3/configure.m4
+@@ -233,11 +233,12 @@ AC_DEFUN([FI_PSM3_CONFIGURE],[
+                   ],[psm3_rv_check=0])
+             save_CPPFLAGS=$CPPFLAGS
+             CPPFLAGS="$CPPFLAGS -I$with_psm3_rv"
+-            _FI_CHECK_PACKAGE_HEADER([psm3_rv],
+-                                     [rdma/rv_user_ioctls.h],
+-                                     [],
+-                                     [psm3_rv_happy=1],
+-                                     [psm3_rv_happy=0])
++            psm3_rv_happy=1
++            #_FI_CHECK_PACKAGE_HEADER([psm3_rv],
++            #                         [rdma/rv_user_ioctls.h],
++            #                         [],
++            #                         [psm3_rv_happy=1],
++            #                         [psm3_rv_happy=0])
+ 
+             CPPFLAGS=$save_CPPFLAGS
+             AS_IF([test "$psm3_rv_happy" -eq 0],
+@@ -272,7 +273,7 @@ AC_DEFUN([FI_PSM3_CONFIGURE],[
+                     [AC_LANG_PROGRAM(
+                         [[#include <sys/types.h>
+                           #include <stdint.h>
+-                          #include <rdma/rv_user_ioctls.h>]],
++                          #include "rv_user_ioctls.h"]],
+                         [[struct rv_ring_header ring;
+                           ring.overflow_cnt=0;
+                           (void)ring;
+diff --git a/prov/psm3/psm3/psm_rndv_mod.h b/prov/psm3/psm3/psm_rndv_mod.h
+index 1f8ff57..17413fa 100644
+--- a/prov/psm3/psm3/psm_rndv_mod.h
++++ b/prov/psm3/psm3/psm_rndv_mod.h
+@@ -61,7 +61,7 @@
+ 
+ #ifdef PSM_HAVE_RNDV_MOD
+ #include <rdma/rdma_verbs.h>
+-#include <rdma/rv_user_ioctls.h>
++#include "rv_user_ioctls.h"
+ 
+ struct local_info {
+ 	uint32_t mr_cache_size;	// in MBs
