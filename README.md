@@ -13,7 +13,13 @@ Usage
 -----
 
 It is recommended to begin with the `setup.sh` script, which will help install
-and configure Spack on your system.
+and configure Spack on your system. You can easily download and run it using `curl`.
+
+By default, the script will install everything into `/apps`. If you are running as a normal user without elevated privileges, you should pass a writable base directory as a positional argument:
+
+```bash
+curl -sL https://raw.githubusercontent.com/GoogleCloudPlatform/spack-configuration/main/setup.sh | bash -s -- /path/to/install/dir
+```
 
 An advanced way of using the artifacts contained in this repository is to
 manually apply the relevant artifacts to your Spack installation.
