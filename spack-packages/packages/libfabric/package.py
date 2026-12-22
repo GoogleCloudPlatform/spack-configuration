@@ -30,7 +30,7 @@ class Libfabric(builtin_libfabric):
     # Google Cloud Libfabric releases hosted at GoogleCloudPlatform/libfabric-gcp
     version(
         "2.6.0gcp1.0",
-        sha256="d6a4021c12aff401f97755d1fea2b25a25c50c44a6320c8aa86ea2094708c466",
+        sha256="a8f616f18855860d01c7ee8bf12b8418cd199a41c9d0516e6c146bbe472cf3d4",
         url=f"{_GCP_LIBFABRIC_REPO}/archive/refs/tags/v2.6.0gcp1.0.tar.gz",
         preferred=True,
     )
